@@ -1,0 +1,21 @@
+{
+  "full_name": "Andrew Philpot",
+  "email": "andrew.philpot@gmail.com",
+  "github_username": "philpot",
+  "pypi_package_name": "pypi_package_name e.g. my-awesome-lib",
+  "project_name": "My Awesome Lib",
+  "project_slug": "{{ cookiecutter.pypi_package_name|lower|replace('-', '_') }}",
+  "project_short_description": "Description of my awesome project.",
+  "pypi_username": "{{ cookiecutter.github_username }}",
+  "first_version": "0.1.0",
+  "license": [
+    "MIT",
+    "Apache-2.0",
+    "GPL-3.0",
+    "BSD-3-Clause",
+    "MPL-2.0",
+    "Unlicense"
+  ],
+  "use_cli": ["y", "n"],
+  "__gh_slug": "{{ cookiecutter.github_username }}/{{ cookiecutter.project_slug }}"
+}

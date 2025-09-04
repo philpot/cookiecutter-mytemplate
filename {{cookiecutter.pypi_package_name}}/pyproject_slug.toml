@@ -1,0 +1,119 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "{{cookiecutter.pypi_package_name}}"
+version = "{{ cookiecutter.first_version }}"
+description = "{{cookiecutter.project_short_description}}"
+readme = "README.md"
+authors = [
+  { name = "{{cookiecutter.full_name}}", email = "{{cookiecutter.email}}" }
+]
+maintainers = [
+  { name = "{{cookiecutter.full_name}}", email = "{{cookiecutter.email}}" }
+]
+classifiers = [
+  # TODO: Add PyPI classifiers (Development Status, Intended Audience, etc.)
+  "License :: OSI Approved :: {{ cookiecutter.license }} License",
+]
+license = { text = "{{ cookiecutter.license }}" }
+dependencies = [
+  {% if cookiecutter.use_cli == "y" %}
+  "typer",
+  {% endif %}
+]
+requires-python = ">=3.9"
+
+[tool.hatch.metadata]
+# Many private projects rely on direct references for dependencies.
+# Uncomment if needed, but consider disabling for PyPI releases.
+# allow-direct-references = true
+
+[tool.hatch.version]
+path = "src/{{cookiecutter.project_slug}}/__init__.py"
+
+[tool.hatch.envs.default]
+path = ".venv"
+dependencies = [
+  "pytest",
+  "ruff",
+  # "mypy",   # prefer Ruff; enable if stricter type-checking needed
+]
+
+[tool.hatch.envs.dev]
+dependencies = [
+  "pytest",
+  "ruff",
+  # "mypy",   # keep available, but optional
+  # "black",  # redundant with Ruff
+  # "isort",
+  # "flake8",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/{{cookiecutter.project_slug}}"]
+
+# Ruff (preferred linter/formatter)
+[tool.ruff]
+line-length = 78
+target-version = "py39"
+lint.select = [
+  "E",   # pycodestyle errors
+  "W",   # pycodestyle warnings
+  "F",   # Pyflakes
+  "I",   # isort (import order)
+  "B",   # flake8-bugbear
+  "UP",  # pyupgrade
+]
+
+# Black (commented, redundant with Ruff)
+# [tool.black]
+# line-length = 78
+# target-version = ['py39']
+# skip-string-normalization = false
+
+# Isort (commented, redundant with Ruff)
+# [tool.isort]
+# profile = "black"
+# line_length = 78
+
+# Flake8 (commented, redundant with Ruff)
+# [tool.flake8]
+# max-line-length = 78
+# extend-ignore = ["E203", "W503"]
+
+# Mypy (commented, fallback for stricter type checks)
+# [tool.mypy]
+# python_version = "3.9"
+# warn_return_any = true
+# warn_unused_configs = true
+# disallow_untyped_defs = true
+# disallow_incomplete_defs = true
+# check_untyped_defs = true
+# disallow_untyped_decorators = true
+# no_implicit_optional = true
+# warn_redundant_casts = true
+# warn_unused_ignores = true
+# warn_no_return = true
+# warn_unreachable = true
+# strict_equality = true
+
+[project.optional-dependencies]
+test = [
+  "coverage",  # testing
+  "pytest",    # testing
+  "ruff",      # linting
+  # "mypy",     # type checking (optional)
+  "ipdb",      # debugging
+]
+
+[project.urls]
+bugs = "https://github.com/{{cookiecutter.__gh_slug}}/issues"
+changelog = "https://github.com/{{cookiecutter.__gh_slug}}/blob/master/CHANGELOG.md"
+homepage = "https://github.com/{{cookiecutter.__gh_slug}}"
+
+{% if cookiecutter.use_cli == "y" %}
+[project.scripts]
+{{cookiecutter.project_slug}} = "{{cookiecutter.project_slug}}.cli:app"
+{% endif %}
